@@ -1,0 +1,7 @@
+Noto Sans Tamil
+Copyright 2022 The Noto Project Authors
+Source: https://github.com/notofonts/tamil
+License: SIL Open Font License 1.1 (see OFL.txt)
+
+The font is bundled with and embedded in generated PDF reports. It is provided
+under the SIL Open Font License; the full license text accompanies the font.

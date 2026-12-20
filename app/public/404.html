@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>KABBADI PRO</title>
+    <script>
+      (function () {
+        var previewBase = "/kabbadi-pro/app/";
+        var prodBase = "/kabbadi-pro/";
+        var path = window.location.pathname;
+        var target = path.indexOf(previewBase) === 0
+          ? previewBase
+          : path.indexOf(prodBase) === 0
+            ? prodBase
+            : "/";
+        window.location.replace(target + "#/" + (window.location.hash || "").replace(/^#\/?/, ""));
+      })();
+    </script>
+  </head>
+  <body></body>
+</html>
