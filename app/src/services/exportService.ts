@@ -24,9 +24,9 @@ export function exportTimestamp(date = new Date()): string {
 }
 export function makeExportFilename(kind: "backup" | "tournament" | "match", name: string, date = new Date()) {
   const stamp = exportTimestamp(date), safe = sanitizeFilePart(name);
-  if (kind === "backup") return `KabaddiPro_Backup_${safe}_${stamp}.json`;
-  if (kind === "tournament") return `KabaddiPro_TournamentReport_${safe}_${stamp}.pdf`;
-  return `KabaddiPro_MatchReport_${safe}_${stamp}.pdf`;
+  if (kind === "backup") return `PlayGrid_Backup_${safe}_${stamp}.json`;
+  if (kind === "tournament") return `PlayGrid_TournamentReport_${safe}_${stamp}.pdf`;
+  return `PlayGrid_MatchReport_${safe}_${stamp}.pdf`;
 }
 
 export async function chooseExportFolder(storage: ExportDirectoryStorage): Promise<"selected" | "unsupported" | "cancelled"> {
@@ -84,7 +84,7 @@ function section(title: string, lines: string[]): Content[] {
 async function pdfBlob(content: Content[], title: string): Promise<Blob> {
   await ensurePdfFont();
   const definition: TDocumentDefinitions = {
-    info: { title, author: "KABBADI PRO" }, pageMargins: [38, 42, 38, 42],
+    info: { title, author: "PlayGrid" }, pageMargins: [38, 42, 38, 42],
     content: [{ text: title, style: "title" }, { text: `Generated ${new Date().toLocaleString()}`, style: "muted", margin: [0,0,0,14] }, ...content],
     defaultStyle: { font: "NotoSansTamil", fontSize: 9, color: "#172033" },
     styles: { title: { fontSize: 19, bold: true, color: "#14532d", margin: [0,0,0,4] }, section: { fontSize: 12, bold: true, color: "#14532d", margin: [0,12,0,5] }, muted: { fontSize: 8, color: "#667085" } }

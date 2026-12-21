@@ -61,7 +61,6 @@ import {
   updatePlayerInTeam,
   updateTeam
 } from "../domain/rosterEngine.ts";
-import { getPlatformTarget } from "../platform/detect.ts";
 import type { StorageAdapter } from "../platform/types.ts";
 import { IndexedDbStorageAdapter } from "../platform/web/indexedDbAdapter.ts";
 import { exportBackupJsonString } from "../services/backupService.ts";
@@ -72,6 +71,7 @@ import {
 import { AuthProvider, useAuth } from "../auth/AuthContext.tsx";
 import type { AuthService } from "../services/authService.ts";
 import { ConfirmModal, GoogleAuthModal, StateBanner } from "../components/index.ts";
+import { StartupSplash } from "../components/StartupSplash.tsx";
 import { DashboardPage } from "../features/dashboard/DashboardPage.tsx";
 import { TournamentPage } from "../features/tournament/TournamentPage.tsx";
 import { KabaddiRulesEditor } from "../features/tournament/KabaddiRulesEditor.tsx";
@@ -121,6 +121,7 @@ export function App({ storageAdapter, authService }: AppProps = {}) {
   return (
     <AuthProvider authService={authService}>
       <AppShellContent storageAdapter={storageAdapter} />
+      <StartupSplash />
     </AuthProvider>
   );
 }
@@ -152,8 +153,6 @@ function AppShellContent({ storageAdapter }: { storageAdapter?: StorageAdapter }
   const [mobileDrawerOpen, setMobileDrawerOpen] = useState<boolean>(false);
 
   const fileInputRef = useRef<HTMLInputElement | null>(null);
-  const platform = getPlatformTarget();
-
   useEffect(() => {
     setPersistence(coordinator.getSnapshot());
     const unsubscribe = coordinator.subscribe((nextState) => {
@@ -983,7 +982,7 @@ function AppShellContent({ storageAdapter }: { storageAdapter?: StorageAdapter }
   );
 
   const activeRouteMeta = APP_ROUTES.find((r) => r.id === route) ?? APP_ROUTES[0]!;
-  const logoUrl = `${import.meta.env.BASE_URL}assets/logo.jpg`;
+  const logoUrl = `${import.meta.env.BASE_URL}assets/logo.webp`;
 
   const renderSaveStatusBadge = () => {
     if (persistence.saveStatus === "saving") {
@@ -1170,12 +1169,10 @@ function AppShellContent({ storageAdapter }: { storageAdapter?: StorageAdapter }
 
       <aside className="sidebar" aria-label="Primary Navigation">
         <div className="brand">
-          <img src={logoUrl} alt="KABBADI PRO" className="brand-logo" />
+          <img src={logoUrl} alt="PlayGrid Logo" className="brand-logo" />
           <div>
-            <div className="brand-title">KABBADI PRO</div>
-            <div className="brand-subtitle">
-              {platform.toUpperCase()} · Free Edition
-            </div>
+            <div className="brand-title">PlayGrid</div>
+            <div className="brand-subtitle">Every Game. One Platform.</div>
           </div>
         </div>
 
@@ -1198,6 +1195,18 @@ function AppShellContent({ storageAdapter }: { storageAdapter?: StorageAdapter }
           })}
         </nav>
 
+        <div className="sports-nav" aria-label="Sport modules">
+          <div className="sports-nav-label">SPORTS</div>
+          <button type="button" className="nav-item active" aria-current="page" aria-label="Kabaddi, available sport module">
+            <Trophy size={17} />
+            <span>Kabaddi</span>
+            <span className="sport-status">Live</span>
+          </button>
+          <div className="sports-coming" aria-label="More sports planned: Cricket, Football, Volleyball, Basketball, Badminton">
+            Cricket · Football · Volleyball · Basketball · Badminton
+          </div>
+        </div>
+
         {renderSidebarActions()}
       </aside>
 
@@ -1212,10 +1221,10 @@ function AppShellContent({ storageAdapter }: { storageAdapter?: StorageAdapter }
           <div className="drawer-panel" onClick={(e) => e.stopPropagation()}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
               <div className="brand">
-                <img src={logoUrl} alt="KABBADI PRO" className="brand-logo" />
+                <img src={logoUrl} alt="PlayGrid Logo" className="brand-logo" />
                 <div>
-                  <div className="brand-title">KABBADI PRO</div>
-                  <div className="brand-subtitle">Navigation &amp; Backup</div>
+                  <div className="brand-title">PlayGrid</div>
+                  <div className="brand-subtitle">Every Game. One Platform.</div>
                 </div>
               </div>
               <button
@@ -1246,6 +1255,14 @@ function AppShellContent({ storageAdapter }: { storageAdapter?: StorageAdapter }
                 );
               })}
             </nav>
+
+            <div className="sports-nav" aria-label="Sport modules">
+              <div className="sports-nav-label">SPORTS</div>
+              <button type="button" className="nav-item active" aria-current="page" aria-label="Kabaddi, available sport module">
+                <Trophy size={17} /><span>Kabaddi</span><span className="sport-status">Live</span>
+              </button>
+              <div className="sports-coming">Cricket · Football · Volleyball · Basketball · Badminton</div>
+            </div>
 
             {renderSidebarActions()}
           </div>
@@ -1332,6 +1349,9 @@ function AppShellContent({ storageAdapter }: { storageAdapter?: StorageAdapter }
 
           {loading ? (
             <section className="card" aria-busy="true" aria-label="Loading tournament data">
+              <img src={logoUrl} alt="PlayGrid Logo" className="loading-brand-mark" />
+              <strong className="loading-brand-title">PlayGrid</strong>
+              <span className="loading-brand-tagline">Every Game. One Platform.</span>
               <p style={{ color: "var(--text-secondary)", fontSize: 14 }}>
                 Loading offline tournament workspace from IndexedDB...
               </p>

@@ -192,6 +192,11 @@ export function DashboardPage({
 
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
+      <section className="dashboard-brand" aria-label="PlayGrid tournament dashboard">
+        <img src={`${import.meta.env.BASE_URL}assets/logo.webp`} alt="PlayGrid Logo" />
+        <div><div className="dashboard-brand-name">PlayGrid</div><p>Every Game. One Platform.</p></div>
+        <span className="dashboard-sport-pill"><Trophy size={14} /> Kabaddi</span>
+      </section>
       {isEmpty ? (
         <StateBanner
           tone="info"

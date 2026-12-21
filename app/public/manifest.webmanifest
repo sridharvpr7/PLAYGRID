@@ -1,0 +1,17 @@
+{
+  "name": "PlayGrid — Every Game. One Platform.",
+  "short_name": "PlayGrid",
+  "description": "Offline-first tournament management, starting with Kabaddi.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0b1120",
+  "theme_color": "#101a31",
+  "icons": [
+    {
+      "src": "assets/logo.webp",
+      "sizes": "any",
+      "type": "image/webp",
+      "purpose": "any"
+    }
+  ]
+}

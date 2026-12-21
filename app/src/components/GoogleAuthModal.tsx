@@ -32,6 +32,10 @@ export function GoogleAuthModal({
       data-testid="google-auth-modal"
     >
       <div className="modal-panel">
+        <div className="auth-brand">
+          <img src={`${import.meta.env.BASE_URL}assets/logo.webp`} alt="PlayGrid Logo" />
+          <div><strong>PlayGrid</strong><span>Every Game. One Platform.</span></div>
+        </div>
         <div className="modal-header">
           <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
             <ShieldCheck size={20} color="var(--accent-info)" />

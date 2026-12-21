@@ -1067,7 +1067,7 @@ export function parseBackupJson(rawText: string): ValidationResult<{
     };
   }
 
-  return { ok: false, error: "Unrecognized or invalid Kabaddi Pro backup schema." };
+  return { ok: false, error: "Unrecognized or invalid PlayGrid Kabaddi backup schema." };
 }
 
 export function validateWorkspaceUniqueness(ws: TournamentWorkspace): string | null {

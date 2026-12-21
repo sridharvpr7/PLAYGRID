@@ -1,0 +1,53 @@
+.startup-splash {
+  --splash-gold: #d7ad5c;
+  position: fixed;
+  z-index: 10000;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  isolation: isolate;
+  color: #f7f1e4;
+  background: radial-gradient(ellipse at 50% 48%, #171817 0%, #0c0d0d 42%, #050606 100%);
+  animation: splash-background-in 500ms ease-out both;
+}
+.startup-splash--exit { pointer-events: none; animation: splash-leave 420ms cubic-bezier(.55,0,.2,1) both; }
+.startup-splash__grid {
+  position: absolute; inset: -30%; opacity: .17;
+  background-image: linear-gradient(rgba(215,173,92,.15) 1px, transparent 1px), linear-gradient(90deg, rgba(215,173,92,.15) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: radial-gradient(ellipse at center, #000 0%, transparent 66%);
+  transform: perspective(620px) rotateX(58deg) scale(1.65) translateY(9%);
+  animation: splash-grid-in 1.4s ease-out both, splash-grid-drift 8s linear 1.4s infinite;
+}
+.startup-splash__beam { position: absolute; width: 130vw; height: 1px; left: -15vw; opacity: 0; background: linear-gradient(90deg, transparent, rgba(239,203,125,.06) 24%, rgba(239,203,125,.82) 50%, rgba(239,203,125,.08) 76%, transparent); box-shadow: 0 0 16px rgba(215,173,92,.38); transform: rotate(-20deg) translateX(-90%); }
+.startup-splash__beam--one { top: 44%; animation: splash-beam 950ms 420ms cubic-bezier(.2,.7,.2,1) both; }
+.startup-splash__beam--two { top: 57%; transform: rotate(-20deg) translateX(90%); animation: splash-beam-reverse 850ms 760ms cubic-bezier(.2,.7,.2,1) both; }
+.startup-splash__particles { position: absolute; inset: 0; overflow: hidden; }
+.startup-splash__particles i { position: absolute; left: calc((var(--particle-index) * 37 + 8) % 100 * 1%); top: calc((var(--particle-index) * 53 + 13) % 100 * 1%); width: 2px; height: 2px; border-radius: 50%; background: #e9c779; box-shadow: 0 0 8px 2px rgba(232,192,101,.32); opacity: 0; animation: splash-particle 1.8s calc(180ms + var(--particle-index) * 44ms) ease-out infinite; }
+.startup-splash__composition { position: relative; z-index: 1; display: flex; width: min(88vw, 540px); align-items: center; flex-direction: column; transform: translateY(-2vh); }
+.startup-splash__mark { position: relative; width: clamp(138px, 24vw, 224px); aspect-ratio: 1; opacity: 0; transform: perspective(700px) rotateX(12deg) scale(.76); filter: drop-shadow(0 22px 42px rgba(0,0,0,.72)) drop-shadow(0 0 0 rgba(215,173,92,0)); animation: splash-logo-reveal 820ms 450ms cubic-bezier(.16,.8,.22,1) forwards; }
+.startup-splash__mark::before { content: ""; position: absolute; inset: 12%; border-radius: 50%; background: rgba(215,173,92,.16); filter: blur(32px); opacity: 0; animation: splash-halo 1.2s 700ms ease-out forwards; }
+.startup-splash__mark img { position: relative; z-index: 1; width: 100%; height: 100%; object-fit: contain; }
+.startup-splash__sweep { position: absolute; z-index: 2; inset: -10% -42%; pointer-events: none; background: linear-gradient(108deg, transparent 38%, rgba(255,255,255,0) 44%, rgba(255,244,206,.88) 49%, rgba(255,255,255,.14) 52%, transparent 60%); mix-blend-mode: screen; transform: translateX(-85%); animation: splash-logo-sweep 760ms 950ms cubic-bezier(.2,.7,.2,1) both; }
+.startup-splash__wordmark { margin-top: 22px; color: #f7f3e9; font: 700 clamp(25px, 5.5vw, 39px)/1.1 system-ui, sans-serif; letter-spacing: .34em; padding-left: .34em; opacity: 0; transform: translateY(13px); text-shadow: 0 3px 18px rgba(255,255,255,.08); animation: splash-type 520ms 1240ms cubic-bezier(.2,.7,.2,1) forwards; }
+.startup-splash__tagline { margin-top: 13px; color: #c8ab70; font: 500 clamp(9px, 1.8vw, 11px)/1.4 system-ui, sans-serif; letter-spacing: .28em; padding-left: .28em; opacity: 0; transform: translateY(8px); animation: splash-type 480ms 1510ms ease-out forwards; }
+.startup-splash__rule { width: 0; height: 1px; margin-top: 26px; background: linear-gradient(90deg, transparent, rgba(215,173,92,.7), transparent); animation: splash-rule 550ms 1740ms ease-out forwards; }
+.startup-splash__corner { position: absolute; right: 28px; bottom: 25px; color: rgba(219,199,156,.34); font: 500 8px/1 system-ui,sans-serif; letter-spacing: .22em; }
+@keyframes splash-background-in { from { opacity: 0 } to { opacity: 1 } }
+@keyframes splash-leave { to { opacity: 0; visibility: hidden; transform: scale(1.018); } }
+@keyframes splash-grid-in { from { opacity: 0; } to { opacity: .17; } }
+@keyframes splash-grid-drift { to { background-position: 72px 72px; } }
+@keyframes splash-beam { 0% { opacity: 0; transform: rotate(-20deg) translateX(-90%); } 20% { opacity: .85; } 100% { opacity: 0; transform: rotate(-20deg) translateX(90%); } }
+@keyframes splash-beam-reverse { 0% { opacity: 0; transform: rotate(-20deg) translateX(90%); } 20% { opacity: .58; } 100% { opacity: 0; transform: rotate(-20deg) translateX(-90%); } }
+@keyframes splash-particle { 0% { opacity: 0; transform: translate3d(0,8px,0) scale(.5); } 35% { opacity: .8; } 100% { opacity: 0; transform: translate3d(0,-22px,0) scale(1); } }
+@keyframes splash-logo-reveal { 0% { opacity: 0; transform: perspective(700px) rotateX(12deg) scale(.76); filter: drop-shadow(0 22px 42px rgba(0,0,0,.72)); } 70% { opacity: 1; } 100% { opacity: 1; transform: perspective(700px) rotateX(0) scale(1); filter: drop-shadow(0 22px 42px rgba(0,0,0,.72)) drop-shadow(0 0 22px rgba(215,173,92,.19)); } }
+@keyframes splash-halo { to { opacity: .8; } }
+@keyframes splash-logo-sweep { 0% { transform: translateX(-85%); opacity: 0; } 18% { opacity: .9; } 100% { transform: translateX(85%); opacity: 0; } }
+@keyframes splash-type { to { opacity: 1; transform: translateY(0); } }
+@keyframes splash-rule { to { width: min(180px, 44vw); } }
+@media (max-width: 520px) { .startup-splash__composition { transform: translateY(-4vh); } .startup-splash__corner { right: 16px; bottom: 18px; } .startup-splash__grid { background-size: 54px 54px; } }
+@media (prefers-reduced-motion: reduce) {
+  .startup-splash, .startup-splash *, .startup-splash::before, .startup-splash::after { animation-duration: 1ms !important; animation-delay: 0ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; }
+  .startup-splash__mark, .startup-splash__wordmark, .startup-splash__tagline { opacity: 1; transform: none; }
+}

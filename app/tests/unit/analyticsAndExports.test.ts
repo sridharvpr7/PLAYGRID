@@ -52,9 +52,9 @@ describe("Group 6 analytics and exports", () => {
   it("generates consistent timestamped filenames", () => {
     const date = new Date(2026, 11, 5, 9, 7, 4);
     expect(exportTimestamp(date)).toBe("20261205_090704");
-    expect(makeExportFilename("backup", "Cup 2026", date)).toBe("KabaddiPro_Backup_Cup_2026_20261205_090704.json");
-    expect(makeExportFilename("tournament", "Cup", date)).toMatch(/^KabaddiPro_TournamentReport_Cup_/);
-    expect(makeExportFilename("match", "A vs B", date)).toMatch(/^KabaddiPro_MatchReport_A_vs_B_/);
+    expect(makeExportFilename("backup", "Cup 2026", date)).toBe("PlayGrid_Backup_Cup_2026_20261205_090704.json");
+    expect(makeExportFilename("tournament", "Cup", date)).toMatch(/^PlayGrid_TournamentReport_Cup_/);
+    expect(makeExportFilename("match", "A vs B", date)).toMatch(/^PlayGrid_MatchReport_A_vs_B_/);
   });
   it("handles folder chooser unsupported/cancelled and falls back on permission denial", async () => {
     const setExportDirectoryHandle = vi.fn<ExportDirectoryStorage["setExportDirectoryHandle"]>(

@@ -1,6 +1,6 @@
-# KABBADI PRO — Firebase Authentication Setup Guide (Phase 1)
+# PlayGrid — Firebase Authentication Setup Guide (Phase 1)
 
-This guide covers setting up **Firebase Authentication (Google Sign-In)** for KABBADI PRO Phase 1 while keeping local IndexedDB storage preserved.
+This guide covers setting up **Firebase Authentication (Google Sign-In)** for PlayGrid while keeping local IndexedDB storage preserved.
 
 ## 1. Create a Firebase Project (Spark / Free Tier)
 1. Open the [Firebase Console](https://console.firebase.google.com/) and create or select a project.

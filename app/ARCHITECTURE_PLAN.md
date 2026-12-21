@@ -1,4 +1,4 @@
-# KABBADI PRO — Architecture & Implementation Plan
+# PlayGrid — Architecture & Implementation Plan
 
 > Canonical architectural reference for the `app/` codebase (React + TypeScript + Vite Web Edition, and future Windows / Android Tauri 2 + Rust + SQLite targets).
 
@@ -6,7 +6,7 @@
 
 ## 1. Deployment Targets & Platform Boundary
 
-KABBADI PRO shares one pure TypeScript domain engine (`app/src/domain/`) across three offline-first targets without any backend server, cloud database, or network dependency:
+PlayGrid shares one pure TypeScript domain engine (`app/src/domain/`) across three offline-first targets without any backend server, cloud database, or network dependency. Kabaddi is the first sport module:
 
 1. **Web Edition (Active — Phase 2):**
    - React + TypeScript + Vite hosted statically on GitHub Pages (`https://sridharvpr7.github.io/kabbadi-pro/`).
@@ -73,9 +73,9 @@ Automatic persistence applies consistently to:
      - Automatically fall back to standard browser file download (`<a download>` + Blob URL) and display an honest notification explaining that the file downloaded to the browser's default Downloads folder instead of the custom export folder.
 3. **File Naming Convention:**
    - Sanitize tournament/match names and include export type, context name, and local timestamp:
-     - JSON Tournament Backup: `KabaddiPro_Backup_<TournamentName>_<YYYYMMDD_HHmmss>.json`
-     - Tournament PDF Report: `KabaddiPro_TournamentReport_<TournamentName>_<YYYYMMDD_HHmmss>.pdf`
-     - Match PDF Report: `KabaddiPro_MatchReport_<TeamA>_vs_<TeamB>_<YYYYMMDD_HHmmss>.pdf`
+     - JSON Tournament Backup: `PlayGrid_Backup_<TournamentName>_<YYYYMMDD_HHmmss>.json`
+     - Tournament PDF Report: `PlayGrid_TournamentReport_<TournamentName>_<YYYYMMDD_HHmmss>.pdf`
+     - Match PDF Report: `PlayGrid_MatchReport_<TeamA>_vs_<TeamB>_<YYYYMMDD_HHmmss>.pdf`
 4. **Future Native Targets (Tauri Windows / Android):**
    - Replace browser handle persistence cleanly with a Tauri folder picker (`dialog.open({ directory: true })`) + Rust filesystem write adapter behind the exact same `ExportTargetAdapter` interface.
 
